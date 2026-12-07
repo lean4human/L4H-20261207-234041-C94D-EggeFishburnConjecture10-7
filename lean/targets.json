@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-234041-C94D-EggeFishburnConjecture10-7",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F_n(\\sigma_1,\\ldots,\\sigma_k)\\) be the set of permutations \\(\\pi=\\pi_1\\cdots\\pi_n\\) of \\(\\{1,\\ldots,n\\}\\) that are Fishburn and avoid each classical pattern \\(\\sigma_1,\\ldots,\\sigma_k\\). A permutation is Fishburn when there are no indices \\(1\\le i<i+1<j\\le n\\) with \\(\\pi_i=\\pi_j+1<\\pi_{i+1}\\). A classical pattern occurs when some subsequence has the same relative order as the pattern.\n\nFor every integer \\(n\\ge1\\),\n\\[\n|F_n(1324,2143,1423)|=|F_n(1324,2143,3124)|=|F_n(1324,1423,3124)|=2^n-n.\n\\]",
+          "title": "Egge’s Conjecture 10.7 on three classes of pattern-avoiding Fishburn permutations",
+          "value": "The conjecture gives one exact formula for three classes defined by different triples of forbidden patterns. The same formula counts permutations of length n with at most one descent."
+        },
+        "zh": {
+          "statement": "记 \\(F_n(\\sigma_1,\\ldots,\\sigma_k)\\) 为 \\(\\{1,\\ldots,n\\}\\) 的置换 \\(\\pi=\\pi_1\\cdots\\pi_n\\) 中，满足 Fishburn 条件且避免所列每个经典模式的置换所成的集合。Fishburn 条件要求不存在下标 \\(1\\le i<i+1<j\\le n\\) 使 \\(\\pi_i=\\pi_j+1<\\pi_{i+1}\\)。经典模式的出现指存在一个与该模式相对次序相同的子序列。\n\n对每个整数 \\(n\\ge1\\)，有\n\\[\n|F_n(1324,2143,1423)|=|F_n(1324,2143,3124)|=|F_n(1324,1423,3124)|=2^n-n.\n\\]",
+          "title": "Egge 关于三类模式避免 Fishburn 置换计数的猜想 10.7",
+          "value": "该猜想为三个由不同禁用模式组合定义的置换类给出同一个精确计数公式。这个公式也计数长度为 n 且至多有一个下降的置换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.7 (p. 36). Definitions in §1 (pp. 1 and 3).",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed the three equalities in 2022 and reports checking this group of conjectures through n = 17. Juan B. Gil and Michael D. Weiner established the Catalan enumerations for avoiding each of 1324, 2143, 1423 and 3124 individually. trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c gives a Lean proof of all three triple-avoidance formulas in FishburnTenSeven.result.",
+        "revision": "d254351c2df38abf3ecac259e8da222ac0dbc489",
+        "sha256": "d9b09c4e5f880f83d7cd041ead877cba996afd1cf0dbc0c46c7c48c8fe60eb85"
+      },
+      "state": "preparing",
+      "target_digest": "88b0d9c50a72ecb10ac717ef043df815f6cfbe0b4d2f31caa230caa8649fc984"
+    }
+  }
 }
