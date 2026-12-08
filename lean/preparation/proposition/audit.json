@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the sole permutation is [1]. The definition also represents the empty permutation at zero, outside the quantified conjecture.",
+      "clause": "permutation-domain",
+      "conclusion": "Perm gives exactly one list for each permutation of the standard n-element alphabet. The three avoider sets are subsets of the finite set of permutations of that list.",
+      "definitions": "List.range' 1 n uses step one, so its n entries are exactly 1 through n. List.Perm preserves multiplicities and length.",
+      "dependencies": "Mathlib List.range' and List.Perm implement the finite alphabet and the one-line permutation condition.",
+      "hypotheses": "Every counted list has the permutation property and may be read in one-line notation as in §1.",
+      "nonvacuity": "The positive-length permutation domain always contains the increasing list and the decreasing list.",
+      "quantifiers": "For each positive length n the set builder ranges over all candidate lists of natural numbers.",
+      "scope_and_credit": "Egge §1 uses permutations in one-line notation and defines F_n as a class at a fixed length. The frozen manuscript makes the alphabet explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths one and two the index system has no triples. The first possible triple has length three.",
+      "clause": "fishburn-condition",
+      "conclusion": "Under p[i] = p[j] + 1, the Lean inequality p[j] + 1 < p[i+1] is the paper’s strict ascent p[i] < p[i+1].",
+      "definitions": "The indices in Lean start at zero. By adding one to each index one recovers the paper’s indices j, j+1 and k.",
+      "dependencies": "Mathlib List.getD supplies value lookup. Its fallback is never reached under the two bounds.",
+      "hypotheses": "The two bounds imply i < p.length and i + 1 < p.length as well as the bound on j, so every getD reads a real entry.",
+      "nonvacuity": "The decreasing permutation satisfies the condition at every positive length. The permutation 231 violates it at zero-based indices 0, 1, 2.",
+      "quantifiers": "For every pair of natural indices i and j satisfying i + 1 < j and j < p.length, the displayed forbidden conjunction is ruled out.",
+      "scope_and_credit": "Egge §1, p. 1, gives the forbidden one-line configuration and identifies it with the bivincular pattern (231,{1},{1}).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sublist preserves length of the mapped pattern and allows arbitrary gaps. For n < 4 it cannot witness containment.",
+      "clause": "classical-containment",
+      "conclusion": "Every witness gives a length-four subsequence with the pattern’s relative order. Conversely, sorting the four distinct entries of any such subsequence gives the witness, extended arbitrarily outside those ranks.",
+      "definitions": "Each concrete pattern is a permutation of 1, 2, 3, 4, so foldr max gives 4. Mapping the ranks through increasing values encodes the same relative order.",
+      "dependencies": "Mathlib List.Sublist implements deletion of entries in order. Natural-number order and List.map implement the rank substitution.",
+      "hypotheses": "The membership condition for the four chosen values follows from Sublist since every rank occurs in the pattern. Values outside ranks 1 through 4 are unconstrained.",
+      "nonvacuity": "For each listed pattern, taking the candidate list to be the pattern itself and using the identity rank map witnesses classical containment.",
+      "quantifiers": "Occurs existentially chooses values of the four ranks, imposes all three adjacent-rank inequalities, and requires a sublist embedding.",
+      "scope_and_credit": "Egge §1, p. 3, describes containment by “a subsequence with the same length and relative order”. The review uses the four concrete permutation patterns of Conjecture 10.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n < 4 the classical constraints hold for every permutation of length n. The Fishburn condition still applies.",
+      "clause": "joint-avoidance",
+      "conclusion": "A list belongs to an avoider set exactly when it represents a Fishburn permutation and avoids every member of that triple.",
+      "definitions": "F_n is the set builder intersecting the permutation property, the Fishburn property and the negation of each classical occurrence.",
+      "dependencies": "The set builder depends on List.Perm, IsFishburn and Occurs. Its finiteness follows from the finite permutation domain.",
+      "hypotheses": "The three membership requirements are conjoined. Fishburn avoidance retains its two adjacency requirements and each listed classical pattern has the subsequence interpretation.",
+      "nonvacuity": "The decreasing length-n permutation is Fishburn and contains only decreasing patterns. Each of the four listed patterns has an ascent.",
+      "quantifiers": "For each list p of length n, the final quantifier tests every pattern belonging to the chosen triple.",
+      "scope_and_credit": "Egge §1, p. 3, defines F_n for Fishburn permutations of length n “which avoid each of” the listed permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the source quantifier. At lengths one, two and three the lists have Fishburn counts 1, 2 and 5, agreeing with the formula, and the first possible classical exclusions occur at length four.",
+      "clause": "three-cardinalities",
+      "conclusion": "The conjunction a = b, b = c and c = 2 ^ n - n is exactly the displayed equality chain. The usual integer value is preserved because n ≤ 2^n for every natural n.",
+      "definitions": "The three ncard terms count the avoider sets for (1324,2143,1423), (1324,2143,3124) and (1324,1423,3124), in the paper’s order.",
+      "dependencies": "Set.ncard gives the cardinalities of finite permutation subsets. The power and subtraction use natural numbers, with the power at least n.",
+      "hypotheses": "The only length premise is 1 ≤ n. The class membership requirements are supplied by the definitions inside each counted set.",
+      "nonvacuity": "The premise holds at n = 1 and every larger length. The singleton [1] belongs to all three sets and realizes the first count.",
+      "quantifiers": "The universal binder ranges over every natural length n with 1 ≤ n, which exhausts the paper’s positive integer lengths.",
+      "scope_and_credit": "Egge §10, p. 36, Conjecture 10.7 supplies the complete equality. The adjacent Grassmannian observation supplies an enumerative comparison. TrureTuring supplies a later Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e8174b07ecd356469ec4dc2ae1c9cc419988bc3cb5b007d51d8cc0e83f21996",
+  "repository": "lean4human/L4H-20261207-234041-C94D-EggeFishburnConjecture10-7",
+  "reviewer_operation": "site-review-eix4D49r9lHzRq24vVedBx97cHhBfH_JSmmMcBQms4I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked arXiv:2208.01484v1, §1, pp. 1 and 3, and §10, p. 36 against the frozen README.md and Target.lean. The §1 Fishburn definition gives the three conditions j+1<k, \\pi_{j}=\\pi_{k}+1, \\pi_{j+1}>\\pi_{j}. Its classical containment criterion says “has a subsequence with the same length and relative order as” and its F_n definition says “which avoid each of”. Conjecture 10.7 reads “For all n\\geq 1, |F_{n}(1324,2143,1423)|=|F_{n}(1324,2143,3124)|=|F_{n}(1324,1423,3124)|=2^{n}-n.” (paper’s math transcribed in TeX). The Lean target accounts for the index bounds, the two relations among entries, the relative order for each length-four pattern, the permutation domain, all three avoidance lists, both equality links between cardinalities and the exact count. The finite check and the Grassmannian observation are outside the displayed conjecture. The bilingual frozen statements and source registration preserve Egge’s original scope and credit.",
+  "source_digest": "d9b09c4e5f880f83d7cd041ead877cba996afd1cf0dbc0c46c7c48c8fe60eb85",
+  "target_id": "proposition"
+}

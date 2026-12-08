@@ -24,6 +24,30 @@
           "value": "该猜想为三个由不同禁用模式组合定义的置换类给出同一个精确计数公式。这个公式也计数长度为 n 且至多有一个下降的置换。"
         }
       },
+      "review": {
+        "boundary_cases": "Length zero lies outside the proposition. Length one has exactly one candidate. At lengths one through three no four-letter pattern can occur, and the Fishburn restriction first excludes a permutation at length three. At every length the bounds on the later index make the adjacent index lookups valid. Since 2^n ≥ n, natural subtraction agrees with the formula in the paper.",
+        "correspondence": {
+          "conclusion": "The three cardinalities, in the order 1324/2143/1423, 1324/2143/3124 and 1324/1423/3124, form an equality chain ending at 2^n − n.",
+          "correspondence": "Use zero-based positions for the Fishburn predicate and assign increasing values to ranks for classical occurrences. List.Perm gives the finite permutation domain and ncard counts its appropriate subsets.",
+          "definitions": "Length-n permutations are one-line lists of 1 through n. IsFishburn rules out the forbidden adjacent ascent with its later predecessor. Occurs expresses classical relative order by increasing ranks and a sublist.",
+          "hypotheses": "The conjecture assumes a positive integer length. Each set applies the Fishburn condition and classical avoidance of every pattern named in its triple.",
+          "reviewer": "site-review-eix4D49r9lHzRq24vVedBx97cHhBfH_JSmmMcBQms4I",
+          "scope": "All positive lengths and all three triples from Conjecture 10.7 are represented. The author’s finite check through length 17 and the following Grassmannian enumeration are contextual observations.",
+          "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, p. 36, Conjecture 10.7, with definitions from §1, pp. 1 and 3."
+        },
+        "dependencies": "The frozen target uses only Mathlib modules Data.Set.Card, Data.List.Range and Data.List.GetD. Its four definitions are local. Each counted set is finite since it is contained in the permutations of one finite list.",
+        "domains": "Natural n subject to 1 ≤ n corresponds to positive integer lengths. A list, written in one-line order, is counted only if it is a permutation of List.range' 1 n. The four patterns have the rank alphabet {1,2,3,4}.",
+        "evidence": {
+          "audit_sha256": "63b58be377d61af3c4eafc277fa917d1c6549228a609341067a7e83910d3118c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e8174b07ecd356469ec4dc2ae1c9cc419988bc3cb5b007d51d8cc0e83f21996"
+        },
+        "nonvacuity": "Every positive length satisfies the premise, and the decreasing permutation belongs to all three classes at each such length. A forbidden Fishburn configuration is already visible in 231. A classical occurrence can be witnessed by the pattern itself.",
+        "preparer": "site-publication-d254351c2df38abf3ecac259e8da222ac0dbc489",
+        "reviewer": "site-review-eix4D49r9lHzRq24vVedBx97cHhBfH_JSmmMcBQms4I",
+        "source_sha256": "d9b09c4e5f880f83d7cd041ead877cba996afd1cf0dbc0c46c7c48c8fe60eb85",
+        "target_digest": "88b0d9c50a72ecb10ac717ef043df815f6cfbe0b4d2f31caa230caa8649fc984"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "d254351c2df38abf3ecac259e8da222ac0dbc489",
         "sha256": "d9b09c4e5f880f83d7cd041ead877cba996afd1cf0dbc0c46c7c48c8fe60eb85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "88b0d9c50a72ecb10ac717ef043df815f6cfbe0b4d2f31caa230caa8649fc984"
     }
   }
