@@ -2,22 +2,20 @@
 import Target
 import D5.S3.Combinatorics.FishburnTenSeven.FishburnTenSeven
 
-namespace EggeFishburnTenSeven
-
 open D5.S3.Combinatorics
 
 private theorem occurs_iff (pattern p : List ℕ) :
-    Occurs pattern p ↔ Nonnesting.NonnestingDefs.Occurs pattern p := by
-  simp [Occurs, Nonnesting.NonnestingDefs.Occurs, Nonnesting.NonnestingDefs.letters,
+    EggeFishburnTenSeven.Occurs pattern p ↔ Nonnesting.NonnestingDefs.Occurs pattern p := by
+  simp [EggeFishburnTenSeven.Occurs, Nonnesting.NonnestingDefs.Occurs, Nonnesting.NonnestingDefs.letters,
     ArrowWilfDefs.Contains]
 
 private theorem avoiders_eq (n : ℕ) (patterns : List (List ℕ)) :
-    avoiders n patterns = Fishburn.FishburnDefs.avoiders n patterns := by
+    EggeFishburnTenSeven.avoiders n patterns = Fishburn.FishburnDefs.avoiders n patterns := by
   ext p
-  simp only [avoiders, Fishburn.FishburnDefs.avoiders, Set.mem_ofPred_eq, IsFishburn,
+  simp only [EggeFishburnTenSeven.avoiders, Fishburn.FishburnDefs.avoiders, Set.mem_ofPred_eq, EggeFishburnTenSeven.IsFishburn,
     Fishburn.FishburnDefs.IsFishburn, occurs_iff]
 
-theorem target_iff_claim107 :
+private theorem target_iff_claim107 :
     wishpool_target_prop ↔ FishburnTenSeven.FishburnTenSevenDefs.claim107 := by
   unfold wishpool_target_prop FishburnTenSeven.FishburnTenSevenDefs.claim107
   simp only [avoiders_eq]
@@ -29,8 +27,6 @@ theorem target_iff_claim107 :
     obtain ⟨ha, hb, hc⟩ := claim n hn
     exact ⟨ha.trans hb.symm, hb.trans hc.symm, hc⟩
 
-end EggeFishburnTenSeven
-
 theorem wishpool_solution : wishpool_target_prop :=
-  EggeFishburnTenSeven.target_iff_claim107.mpr
+  target_iff_claim107.mpr
     D5.S3.Combinatorics.FishburnTenSeven.FishburnTenSeven.result
